@@ -20,7 +20,7 @@ Export 8 seconds starting 12.5 seconds into a video.
 rinuedit-clip "source video.mov" preview.mp4 --start 12.5 --duration 8
 ```
 
-Omit `--start` to start at the beginning. The destination must end in `.mp4`, its parent directory must already exist and support hard links, and the command will refuse to overwrite an existing file.
+Omit `--start` to start at the beginning. The destination must end in `.mp4` and its parent directory must already exist. On macOS and Linux, use a destination filesystem that supports hard links. The command refuses to overwrite an existing file.
 
 You can also run the same command from a checkout without installing the Python package.
 

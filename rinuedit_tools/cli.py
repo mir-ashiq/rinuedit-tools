@@ -3,6 +3,7 @@
 
 import argparse
 from decimal import Decimal, InvalidOperation
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -70,7 +71,12 @@ def main():
             )
             if not probe.stdout.strip():
                 parser.exit(1, "No video frames were exported. Check --start.\n")
-            output.hardlink_to(clip)
+            # Windows rename refuses to replace an existing destination.
+            # On POSIX, link publishes the completed file with the same guarantee.
+            if os.name == "nt":
+                clip.rename(output)
+            else:
+                os.link(clip, output)
     except subprocess.CalledProcessError as error:
         parser.exit(1, f"Clip export failed (exit code {error.returncode}).\n")
     except OSError as error:
