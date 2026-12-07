@@ -28,6 +28,32 @@ You can also run the same command from a checkout without installing the Python 
 python clip.py "source video.mov" preview.mp4 --start 12.5 --duration 8
 ```
 
+## Export a clip on Windows
+
+The commands work in PowerShell on an installed copy. Check that `ffmpeg` and `ffprobe` are on PATH.
+
+```powershell
+Get-Command ffmpeg, ffprobe
+```
+
+Each command should report a `Source` path. If either is missing, `rinuedit-clip` stops with `install FFmpeg and make sure ffmpeg and ffprobe are on PATH`.
+
+Generate a test video, then export a clip from it. Double quotes keep file names with spaces together.
+
+```powershell
+ffmpeg -f lavfi -i testsrc2=size=160x90:rate=24 -t 3 -c:v libx264 "test video.mp4"
+rinuedit-clip "test video.mp4" "holiday clip.mp4" --start 0.5 --duration 1
+```
+
+Confirm that the MP4 plays: inspect its streams with `ffprobe`, then open it in your default player.
+
+```powershell
+ffprobe -v error -show_entries stream=codec_name,codec_type -of compact "holiday clip.mp4"
+Invoke-Item "holiday clip.mp4"
+```
+
+For the generated file, `ffprobe` prints `stream|codec_name=h264|codec_type=video`, and `Invoke-Item` opens the clip in your default player.
+
 ## Contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup and [starter issues](https://github.com/rinu7/rinuedit-tools/labels/good%20first%20issue) for small changes you can pick up.
